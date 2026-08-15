@@ -44,7 +44,7 @@ pub(crate) trait HashTable {
         hash5(super::compress::get_batch_arch(input, pos)) as usize
     }
     #[inline]
-    #[cfg(target_pointer_width = "32")]
+    #[cfg(not(target_pointer_width = "64"))]
     fn get_hash_at(input: &[u8], pos: usize) -> usize {
         hash(super::compress::get_batch(input, pos)) as usize
     }
